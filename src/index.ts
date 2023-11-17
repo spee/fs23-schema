@@ -1,14 +1,38 @@
 export default interface Schema {
+  banners: Banners
+  banners_content: BannersContent[]
   books: Book[]
   comments: Comment[]
   comments_likes: CommentLike[]
   directus_files: File[]
   directus_users: User[]
+  generic_banners: GenericBanner[]
   info: InfoPage
   orders: Order[]
   series: Series[]
   strips: Strip[]
   strips_panels: StripPanel[]
+}
+
+export interface ArchiveResponse {
+  sections: ArchiveSection[]
+}
+
+export interface ArchiveSection {
+  count: number
+  year: number
+}
+
+export interface Banners {
+  content: number[] | BannersContent[]
+}
+
+interface BannersContent {
+  id: number
+  banners_id: number | Banners
+  collection: "books" | "generic_banners"
+  item: number | Book | GenericBanner
+  sort: number
 }
 
 export interface Book {
@@ -57,11 +81,19 @@ export interface CommentLike {
   owner: string | User
 }
 
-interface File {
+export interface File {
   id: string
 
   /** If this file is a reader-uploaded avatar, this field stores the approval of the image for display in the front-end. */
   is_avatar_approved: boolean
+}
+
+export interface GenericBanner {
+  id: number
+  header: string
+  text: string
+  button_label: string
+  button_url: string
 }
 
 export interface InfoPage {
@@ -105,6 +137,15 @@ export interface Order {
   external_id: string
 }
 
+export interface OrderStatus {
+  amount: number
+  items: OrderItem[]
+  order_number: string
+  redirect_url: string | null
+  shipping: number
+  status: string
+}
+
 interface OrderItem {
   book: number
   title: string
@@ -141,7 +182,7 @@ export interface Strip {
   title: string
   series: number | Series
   book: number | Book | null
-  panels: string[] | StripPanel[]
+  panels: string[] | StripPanel[] | null
   link: string | null
   link_name: string | null
   body_text: string | null
