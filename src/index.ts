@@ -211,7 +211,7 @@ export interface StripPanel {
 export interface User {
   id: string
   avatar: string | File | null
-  billing_address:
+  billing_address?:
     | {
         address: string
         postal_code: string
