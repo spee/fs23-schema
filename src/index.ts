@@ -27,7 +27,7 @@ export interface Banners {
   content: number[] | BannersContent[]
 }
 
-interface BannersContent {
+export interface BannersContent {
   id: number
   banners_id: number | Banners
   collection: "books" | "generic_banners"
@@ -40,21 +40,23 @@ export interface Book {
   status: "published" | "draft" | "archived"
   title: string
   slug: string
-  published_on: Date
-  blurb: string
-  description: string
-  author: string
-  isbn: string
-  publisher: string
-  strips_count: number
-  notes: string
-  quotes: {
-    text: string
-    source: string
-  }[]
+  published_on: string
+  blurb: string | null
+  description: string | null
+  author: string | null
+  isbn: string | null
+  publisher: string | null
+  strips_count: number | null
+  notes: string | null
+  quotes:
+    | {
+        text: string
+        source: string
+      }[]
+    | null
   shop_state: "not_for_sale" | "in_stock" | "sold_out"
-  price: number
-  weight: number
+  price: number | null
+  weight: number | null
 
   cover_image: string | File | null
   series: number | Series
@@ -63,26 +65,31 @@ export interface Book {
 
 export interface Comment {
   id: number
-  created_on: Date
+  created_on: string
   name: string
   text: string
 
   owner: string | User | null
   strip: number | Strip
   reply_to: number | Comment | null
-  likes: CommentLike[]
+  likes: CommentLike[] | null
 }
 
 export interface CommentLike {
   id: number
-  created_on: Date
-
+  created_on: string
   comment: number | Comment
   owner: string | User
 }
 
 export interface File {
   id: string
+  filename_download: string
+  title: string | null
+  description: string | null
+  metadata: object | null
+  width: number | null
+  height: number | null
 
   /** If this file is a reader-uploaded avatar, this field stores the approval of the image for display in the front-end. */
   is_avatar_approved: boolean
@@ -119,7 +126,7 @@ export interface Order {
     | "completed"
     | "expired"
   created_by: string | User
-  created_on: Date
+  created_on: string
   items: OrderItem[]
   first_name: string
   last_name: string
@@ -146,7 +153,7 @@ export interface OrderStatus {
   status: string
 }
 
-interface OrderItem {
+export interface OrderItem {
   book: number
   title: string
   quantity: number
@@ -164,6 +171,8 @@ export interface Series {
   description: string
   cover_image: string | File | null
   has_embedded_titles: boolean
+
+  strips?: number[] | Strip[] | null
 }
 
 export interface ShippingCosts {
@@ -176,9 +185,9 @@ export interface ShippingCosts {
 
 export interface Strip {
   id: number
-  created_on: Date
-  published_on: Date
-  status: "draft" | "ready" | "published" | "archived"
+  created_on: string
+  published_on: string
+  status: "draft" | "ready" | "published" | "archived" | "premium"
   title: string
   series: number | Series
   book: number | Book | null
@@ -189,10 +198,10 @@ export interface Strip {
   keywords: string[] | null
   feed: boolean
   enable_comments: boolean
-  comments: number[] | Comment[] | null
+  comments?: number[] | Comment[] | null
 }
 
-interface StripPanel {
+export interface StripPanel {
   id: number
   strip: Strip
   file: File
@@ -202,6 +211,15 @@ interface StripPanel {
 export interface User {
   id: string
   avatar: string | File | null
+  billing_address:
+    | {
+        address: string
+        postal_code: string
+        city: string
+        country: string
+      }[]
+    | null
   display_name: string
+  role?: string | null | object
   verified: boolean
 }
