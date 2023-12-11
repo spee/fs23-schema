@@ -59,7 +59,7 @@ export interface Book {
   weight: number | null
 
   cover_image: string | File | null
-  series: number | Series
+  series: number | Series | null
   strips: number[] | Strip[] | null
 }
 
