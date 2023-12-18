@@ -31,6 +31,7 @@ export interface BannersContent {
   id: number
   banners_id: number | Banners
   collection: "books" | "generic_banners"
+  header: string
   item: number | Book | GenericBanner
   sort: number
 }
@@ -97,7 +98,6 @@ export interface File {
 
 export interface GenericBanner {
   id: number
-  header: string
   text: string
   button_label: string
   button_url: string
