@@ -50,6 +50,7 @@ interface Book {
     }[] | null;
     shop_state: "not_for_sale" | "in_stock" | "sold_out";
     price: number | null;
+    vat: number;
     weight: number | null;
     cover_image: string | File | null;
     series: number | Series | null;
