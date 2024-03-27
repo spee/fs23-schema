@@ -50,6 +50,7 @@ interface Book {
     }[] | null;
     shop_state: "not_for_sale" | "in_stock" | "sold_out";
     price: number | null;
+    /** VAT percentage as an integer (0-100) */
     vat: number;
     weight: number | null;
     cover_image: string | File | null;
@@ -168,6 +169,7 @@ interface Strip {
     link_name: string | null;
     body_text: string | null;
     keywords: string[] | null;
+    featured: boolean;
     feed: boolean;
     enable_comments: boolean;
     comments?: number[] | Comment[] | null;
