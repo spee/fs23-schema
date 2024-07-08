@@ -223,6 +223,7 @@ export interface User {
       }[]
     | null
   display_name: string
+  registered_on: string | null
   role?: string | null | object
   verified: boolean
 }

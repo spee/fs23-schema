@@ -190,6 +190,7 @@ interface User {
         country: string;
     }[] | null;
     display_name: string;
+    registered_on: string | null;
     role?: string | null | object;
     verified: boolean;
 }
