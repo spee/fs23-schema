@@ -9,6 +9,7 @@ interface Schema {
     generic_banners: GenericBanner[];
     info: InfoPage;
     orders: Order[];
+    plans: Plan[];
     series: Series[];
     strips: Strip[];
     strips_panels: StripPanel[];
@@ -130,6 +131,13 @@ interface OrderStatus {
     shipping: number;
     status: string;
 }
+interface Plan {
+    id: string;
+    status: string;
+    name: string;
+    badge: string;
+    amount: number | null;
+}
 interface OrderItem {
     book: number;
     title: string;
@@ -190,9 +198,10 @@ interface User {
         country: string;
     }[] | null;
     display_name: string;
+    membership: string | Plan | null;
     registered_on: string | null;
     role?: string | null | object;
     verified: boolean;
 }
 
-export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };
+export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Plan, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };

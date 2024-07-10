@@ -9,6 +9,7 @@ export default interface Schema {
   generic_banners: GenericBanner[]
   info: InfoPage
   orders: Order[]
+  plans: Plan[]
   series: Series[]
   strips: Strip[]
   strips_panels: StripPanel[]
@@ -155,6 +156,14 @@ export interface OrderStatus {
   status: string
 }
 
+export interface Plan {
+  id: string
+  status: string
+  name: string
+  badge: string
+  amount: number | null
+}
+
 export interface OrderItem {
   book: number
   title: string
@@ -223,6 +232,7 @@ export interface User {
       }[]
     | null
   display_name: string
+  membership: string | Plan | null
   registered_on: string | null
   role?: string | null | object
   verified: boolean
