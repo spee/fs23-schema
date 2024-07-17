@@ -198,6 +198,7 @@ interface User {
         country: string;
     }[] | null;
     display_name: string;
+    hide_membership_badge: boolean;
     membership: string | Plan | null;
     registered_on: string | null;
     role?: string | null | object;
