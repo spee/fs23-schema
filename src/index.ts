@@ -183,6 +183,7 @@ export interface Series {
   cover_image: string | File | null
   has_embedded_titles: boolean
 
+  books?: number[] | Book[] | null
   strips?: number[] | Strip[] | null
 }
 
