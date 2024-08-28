@@ -9,6 +9,7 @@ interface Schema {
     generic_banners: GenericBanner[];
     info: InfoPage;
     orders: Order[];
+    pages: Page[];
     plans: Plan[];
     series: Series[];
     strips: Strip[];
