@@ -131,6 +131,11 @@ interface OrderStatus {
     shipping: number;
     status: string;
 }
+interface Page {
+    slug: string;
+    header: string;
+    content: string;
+}
 interface Plan {
     id: string;
     status: string;
@@ -206,4 +211,4 @@ interface User {
     verified: boolean;
 }
 
-export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Plan, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };
+export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Page, Plan, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };

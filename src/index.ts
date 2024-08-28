@@ -156,6 +156,12 @@ export interface OrderStatus {
   status: string
 }
 
+export interface Page {
+  slug: string
+  header: string
+  content: string
+}
+
 export interface Plan {
   id: string
   status: string
