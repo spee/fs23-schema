@@ -123,6 +123,7 @@ interface Order {
     save_user_info: boolean;
     subscribe_mail: boolean;
     external_id: string;
+    test_mode?: boolean | null;
 }
 interface OrderStatus {
     amount: number;
