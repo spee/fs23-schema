@@ -231,7 +231,7 @@ export interface StripPanel {
 
 export interface User {
   id: string
-  avatar: string | File | null
+  avatar?: string | File | null
   billing_address?:
     | {
         address: string
@@ -241,9 +241,9 @@ export interface User {
       }[]
     | null
   display_name: string
-  hide_membership_badge: boolean
-  membership: string | Plan | null
-  registered_on: string | null
+  hide_membership_badge?: boolean
+  membership?: string | Plan | null
+  registered_on?: string | null
   role?: string | null | object
-  verified: boolean
+  verified?: boolean
 }

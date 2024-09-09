@@ -198,7 +198,7 @@ interface StripPanel {
 }
 interface User {
     id: string;
-    avatar: string | File | null;
+    avatar?: string | File | null;
     billing_address?: {
         address: string;
         postal_code: string;
@@ -206,11 +206,11 @@ interface User {
         country: string;
     }[] | null;
     display_name: string;
-    hide_membership_badge: boolean;
-    membership: string | Plan | null;
-    registered_on: string | null;
+    hide_membership_badge?: boolean;
+    membership?: string | Plan | null;
+    registered_on?: string | null;
     role?: string | null | object;
-    verified: boolean;
+    verified?: boolean;
 }
 
 export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Page, Plan, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };
