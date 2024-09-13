@@ -157,7 +157,7 @@ interface Series {
     sort: number;
     title: string;
     slug: string;
-    status: "published" | "draft" | "archived";
+    status: "published" | "unlisted" | "draft" | "archived";
     payoff: string;
     description: string;
     cover_image: string | File | null;
@@ -176,7 +176,7 @@ interface Strip {
     id: number;
     created_on: string;
     published_on: string;
-    status: "draft" | "ready" | "published" | "archived" | "premium";
+    status: "draft" | "ready" | "published" | "archived";
     title: string;
     series: number | Series;
     book: number | Book | null;
