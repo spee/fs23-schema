@@ -126,11 +126,8 @@ interface Order {
     test_mode?: boolean | null;
 }
 interface OrderStatus {
-    amount: number;
-    items: OrderItem[];
     order_number: string;
     redirect_url: string | null;
-    shipping: number;
     status: string;
 }
 interface Page {

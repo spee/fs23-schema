@@ -150,11 +150,8 @@ export interface Order {
 }
 
 export interface OrderStatus {
-  amount: number
-  items: OrderItem[]
   order_number: string
   redirect_url: string | null
-  shipping: number
   status: string
 }
 
