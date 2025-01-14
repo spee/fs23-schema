@@ -22,7 +22,7 @@ export interface ArchiveResponse {
 
 export interface ArchiveSection {
   count: number
-  year: number
+  year: string
 }
 
 export interface Banners {

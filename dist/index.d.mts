@@ -20,7 +20,7 @@ interface ArchiveResponse {
 }
 interface ArchiveSection {
     count: number;
-    year: number;
+    year: string;
 }
 interface Banners {
     content: number[] | BannersContent[];
