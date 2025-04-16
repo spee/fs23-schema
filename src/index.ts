@@ -243,4 +243,5 @@ export interface User {
   registered_on?: string | null
   role?: string | null | object
   verified?: boolean
+  color?: string | null
 }

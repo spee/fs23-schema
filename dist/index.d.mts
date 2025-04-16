@@ -208,6 +208,7 @@ interface User {
     registered_on?: string | null;
     role?: string | null | object;
     verified?: boolean;
+    color?: string | null;
 }
 
 export { ArchiveResponse, ArchiveSection, Banners, BannersContent, Book, Comment, CommentLike, File, GenericBanner, InfoPage, Order, OrderItem, OrderStatus, Page, Plan, Series, ShippingCosts, Strip, StripPanel, User, Schema as default };
